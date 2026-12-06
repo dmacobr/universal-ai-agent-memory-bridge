@@ -5,6 +5,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- Validação real do fluxo de memória compartilhada: Claude (`claude-principal`) e Codex CLI (`codex`) gravaram e leram registros reais em `memory/entries/` com sucesso (Etapa 3 do roadmap, parcial).
+
+### Pendente / achados
+- Gemini CLI não foi validado: tentou iniciar novo login OAuth (Code Assist, exige `GOOGLE_CLOUD_PROJECT`) em vez de usar credenciais já salvas em `~/.gemini/oauth_creds.json`; interrompido sem seguir o fluxo de autenticação, por regra do projeto.
+- `memory/audit.log` está sendo ignorado pela regra genérica `*.log` do `.gitignore` — decisão sobre versionar ou não fica para a Etapa 4 (auditoria).
+
+### Adicionado (documentação de uso dos scripts)
 - `CLAUDE.md`, `AGENTS.md` e `GEMINI.md` documentam o uso dos scripts de memória: quando gravar (convenção, não automação silenciosa), valor correto de `-OriginAgent` por ferramenta (`claude-principal`/`claude-secundario`, `codex`, `gemini`) e exemplos de gravação/consulta. `docs/ROADMAP.md` atualizado (Etapa 3 parcialmente concluída).
 - Scripts `scripts/memory-write.ps1` e `scripts/memory-read.ps1` para gravar e consultar registros em `memory/entries/` seguindo o esquema v1 (validação de `OriginAgent`/`Topic`, sequencial automático, parser de front-matter sem dependências externas, log de auditoria preliminar em `memory/audit.log`). `docs/ROADMAP.md` atualizado (Etapa 2 concluída).
 - Formato v1 da memória compartilhada implementado em `memory/`: Markdown + front-matter YAML em `memory/entries/`, esquema documentado em `memory/README.md`, primeira entrada de exemplo e estrutura `memory/entries/archive/` para arquivamento manual. `docs/ARCHITECTURE.md` e `docs/ROADMAP.md` atualizados para refletir a decisão.

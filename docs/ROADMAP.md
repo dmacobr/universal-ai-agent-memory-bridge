@@ -35,7 +35,9 @@ Mecanismos de isolamento confirmados no diagnóstico (ver [CHECKPOINT.md](CHECKP
 ## Etapa 3 — Adaptação dos agentes existentes (`agents/` + `CLAUDE.md`/`AGENTS.md`/`GEMINI.md`)
 
 - [x] Documentar, em cada arquivo de instrução de agente (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`), como e quando consultar/gravar em `memory/` usando os scripts da Etapa 2 (convenção de uso, não automação silenciosa) — inclui o valor correto de `-OriginAgent` para cada ferramenta (`claude-principal`/`claude-secundario`, `codex`, `gemini`).
-- [ ] Validar o fluxo manualmente com os três agentes já autenticados (Claude principal, Codex CLI, Gemini CLI) — não depende do perfil secundário.
+- [x] Validar o fluxo manualmente — **parcial, 2026-12-06**: Claude (`claude-principal`) e Codex CLI (`codex`) gravaram e leram registros reais com sucesso em `memory/entries/` (ver `2026-12-06__validacao-fluxo-multiagente__001/002/003.md`), confirmando que a memória é de fato compartilhada entre os dois.
+- [ ] **Pendente:** validar Gemini CLI. Ao chamar o binário `gemini` em modo não interativo para este teste, ele tentou abrir um novo fluxo de autenticação OAuth (Code Assist, exige `GOOGLE_CLOUD_PROJECT`) em vez de usar as credenciais já presentes em `~/.gemini/oauth_creds.json`. Interrompido imediatamente — não seguimos o fluxo de login, por regra do projeto. Precisa de decisão/ajuste de configuração do Gemini CLI fora do escopo deste repositório antes de tentar de novo.
+- [ ] **Achado a decidir (Etapa 4):** `memory/audit.log` cai na regra genérica `*.log` do `.gitignore` e hoje não é versionado — decidir se o log de auditoria deve ser versionado (contradiz "nunca excluir/perder auditoria") ou é intencionalmente local/efêmero.
 - [ ] Perfil secundário Claude entra nesse fluxo **quando autenticado** (trilha paralela, ver Etapa A).
 
 ## Etapa 4 — Auditoria
