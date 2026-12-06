@@ -58,7 +58,9 @@ Mecanismos de isolamento confirmados no diagnóstico (ver [CHECKPOINT.md](CHECKP
 - [x] Criar testes para os scripts de leitura/escrita de memória em `tests/` — **concluído, 2026-12-06**: `tests/test-memory-scripts.ps1`, sem dependência externa (decisão: só Pester 3.4.0, antigo, estava disponível na máquina — inconsistente com a filosofia do projeto de evitar dependência nova; optou-se por script de asserção simples). Roda 10 casos em diretório temporário isolado (nunca toca no repositório real): front-matter completo, auditoria, sequencial por tópico (mesmo e diferente), validação de `-OriginAgent`/`-Topic` inválidos, filtros de leitura (tópico exato, tag, ID, agente, Since), `-IncludeBody`, status active/archived/all, e arquivo malformado ignorado com aviso. `pwsh -NoProfile -File tests/test-memory-scripts.ps1` → 10 passou, 0 falhou, exit code 0.
 - [x] Validar cenário real de alternância entre Claude, Codex e Gemini preservando contexto na memória compartilhada — já feito na Etapa 3 (validação manual real, não automatizada) com os três agentes gravando/lendo entradas reais.
 
-## Trilha paralela A — Autenticação do perfil secundário Claude (opcional, não bloqueante)
+## Trilha paralela A — Autenticação do perfil secundário Claude (PENDENTE, bloqueada por assinatura)
+
+> **Status: pendente.** Retomar quando a segunda assinatura Claude Pro existir. Até lá, nada aqui é executado.
 
 - [ ] Quando o usuário decidir seguir: autenticar via `CLAUDE_CONFIG_DIR=$HOME\.claude-account2 claude login` (mecanismo oficial, sem copiar credenciais da conta principal).
 - [ ] Antes de autenticar, revisar os dois arquivos `.claude.json.backup.*` já existentes em `$HOME\.claude-account2\backups` (origem ainda não identificada) para confirmar que o diretório está no estado esperado.

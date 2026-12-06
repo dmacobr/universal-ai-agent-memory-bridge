@@ -114,7 +114,7 @@ Diagnóstico read-only. Nenhuma credencial foi lida/exibida, nenhuma autenticaç
 
 ## Pendências atualizadas após diagnóstico
 
-- Confirmar comportamento real de `CODEX_HOME` para isolamento completo de conta no Codex CLI (não apenas config via `--profile`).
+- ~~Confirmar comportamento real de `CODEX_HOME`~~ — **resolvido** (ver "Trilha paralela B" acima): isola conta completa, incluindo `auth.json`.
 - Pesquisar mecanismo de perfil/conta no Gemini CLI, se/quando uma segunda conta Gemini for necessária (não é necessidade atual do projeto).
 - Investigar origem dos backups existentes em `$HOME\.claude-account2\backups` antes de autenticar esse perfil (apenas por precaução — não é bloqueio técnico identificado).
-- Autenticação do perfil secundário Claude: **adiada pelo usuário, não bloqueia o desenvolvimento do Memory Bridge.**
+- **Autenticação do perfil secundário Claude: PENDENTE, bloqueada pela falta da segunda assinatura Claude Pro.** Retomar (Trilha paralela A) quando a assinatura existir — não bloqueia o resto do Memory Bridge.

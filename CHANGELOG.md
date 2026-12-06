@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 
 ## [Não lançado]
 
+### Alterado
+- Trilha paralela A (autenticação do perfil secundário Claude) marcada explicitamente como **pendente**: bloqueada pela falta da segunda assinatura Claude Pro, retomar quando ela existir.
+
 ### Adicionado
 - Trilha paralela B concluída: confirmado por teste real que `CODEX_HOME` isola conta Codex completa (incluindo `auth.json`, não só config) — documentado em `docs/CHECKPOINT.md` e `docs/ROADMAP.md`. Achado: usar diretório persistente, nunca `%TEMP%` (gera aviso e pula criação de PATH aliases).
 
