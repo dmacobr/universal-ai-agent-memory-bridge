@@ -4,7 +4,7 @@ Projeto para integrar múltiplos agentes de IA (duas contas Claude Pro, OpenAI C
 
 **Repositório:** [github.com/dmacobr/universal-ai-agent-memory-bridge](https://github.com/dmacobr/universal-ai-agent-memory-bridge) (privado)
 
-> **Status:** em fase inicial de estruturação. Nenhuma funcionalidade de integração está implementada ainda. Veja [docs/CHECKPOINT.md](docs/CHECKPOINT.md) para o estado real validado e [docs/ROADMAP.md](docs/ROADMAP.md) para os próximos passos.
+> **Status:** as 6 etapas principais do roadmap estão concluídas — formato de memória, scripts de leitura/escrita, uso real validado pelos três agentes (Claude, Codex, Gemini), auditoria, vault Obsidian e testes automatizados. Só a Trilha paralela A (segunda conta Claude) fica pendente, bloqueada pela falta da assinatura. Veja [docs/CHECKPOINT.md](docs/CHECKPOINT.md) para o estado real validado e [docs/ROADMAP.md](docs/ROADMAP.md) para os próximos passos.
 
 ## Relação com o projeto anterior
 
@@ -47,8 +47,9 @@ Vários fatos observados no diagnóstico deste projeto (ver [docs/CHECKPOINT.md]
 ## Ambiente
 
 - **SO:** Windows
-- **Shell:** PowerShell 7.6.10
-- **Controle de versão:** Git (repositório local, branch `main`, sem remoto configurado)
+- **Shell:** PowerShell 7 (`pwsh`) — obrigatório para os scripts de `scripts/` e `tests/`, não funcionam em Windows PowerShell 5.1.
+- **Controle de versão:** Git, branch `main`, remoto em `github.com/dmacobr/universal-ai-agent-memory-bridge`.
+- **Pré-requisito de máquina:** [dmacobr/claude-dev-environment](https://github.com/dmacobr/claude-dev-environment) v7.3 ou mais recente (é a partir dessa versão que `pwsh` e Obsidian entram como tools gerenciados pelo bootstrap). Numa máquina nova, rode o bootstrap daquele repositório antes de usar este.
 
 ## Regras gerais do projeto
 
