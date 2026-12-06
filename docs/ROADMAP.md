@@ -50,7 +50,7 @@ Mecanismos de isolamento confirmados no diagnóstico (ver [CHECKPOINT.md](CHECKP
 
 ## Etapa 5 — Integração com Obsidian (baixo risco primeiro)
 
-- [ ] Criar vault Obsidian apontando diretamente para `memory/` deste repositório (sem plugins, só leitura/edição humana) — opção de menor risco e sem instalação adicional, já que Obsidian está instalado.
+- [x] Criar vault Obsidian apontando diretamente para `memory/` deste repositório — **concluído, 2026-12-06**: vault aberto em `memory/` (não na raiz do repo — primeira tentativa abriu a pasta errada, corrigida), sem plugins, só leitura/edição humana. `memory/.obsidian/` gerado localmente, já cobertos pela regra genérica `.obsidian/` do `.gitignore` (confirmado: não aparece em `git status`). Registro em `obsidian.json` (`%APPDATA%\obsidian\obsidian.json`, fora do repositório) limpo da entrada fantasma criada pela tentativa errada.
 - [ ] Avaliar, só depois de validado o uso básico, plugins da comunidade (ex.: Local REST API, Dataview) para automação — exige aprovação explícita antes de instalar qualquer plugin.
 
 ## Etapa 6 — Testes e validação

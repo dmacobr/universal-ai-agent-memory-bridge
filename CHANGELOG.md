@@ -5,6 +5,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- Vault Obsidian aberto em `memory/` (sem plugins), primeira parte da Etapa 5 do roadmap. `memory/.obsidian/` já coberto pelo `.gitignore` existente.
+
+### Adicionado
 - Esquema v1 finalizado de `memory/audit.log` documentado em `memory/README.md` (campos `timestamp`, `action`, `origin_agent`, `entry_id`, `path`); comentário de "preliminar" removido de `scripts/memory-write.ps1`. Etapa 4 do roadmap concluída com escopo reduzido (fonte de verdade da auditoria já é `memory/entries/`+Git, decisão da Etapa 3).
 
 ### Decidido
