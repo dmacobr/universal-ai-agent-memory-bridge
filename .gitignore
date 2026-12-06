@@ -1,0 +1,54 @@
+# Credenciais e arquivos sensiveis
+.env
+.env.*
+!.env.example
+.credentials.json
+credentials.json
+auth.json
+*.pem
+*.key
+*.pfx
+*.token
+*secrets*.json
+
+# Configuracoes locais dos agentes
+.claude/
+.codex/
+.gemini/
+.claude-account*/
+config/local/
+
+# Memoria privada e sessoes
+memory/private/
+memory/runtime/
+.obsidian/
+sessions/
+
+# Backups e logs
+backups/
+logs/
+*.log
+
+# Python
+__pycache__/
+.venv/
+.pytest_cache/
+
+# Dependencias
+node_modules/
+
+# Bancos de dados locais (memoria compartilhada pode usar formato local)
+*.sqlite
+*.sqlite3
+*.db
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+
+# Arquivos temporarios
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
