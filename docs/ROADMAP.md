@@ -34,7 +34,7 @@ Mecanismos de isolamento confirmados no diagnóstico (ver [CHECKPOINT.md](CHECKP
 
 ## Etapa 3 — Adaptação dos agentes existentes (`agents/` + `CLAUDE.md`/`AGENTS.md`/`GEMINI.md`)
 
-- [ ] Documentar, em cada arquivo de instrução de agente, como e quando consultar/gravar em `memory/` usando os scripts da Etapa 2 (convenção de uso, não automação silenciosa).
+- [x] Documentar, em cada arquivo de instrução de agente (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`), como e quando consultar/gravar em `memory/` usando os scripts da Etapa 2 (convenção de uso, não automação silenciosa) — inclui o valor correto de `-OriginAgent` para cada ferramenta (`claude-principal`/`claude-secundario`, `codex`, `gemini`).
 - [ ] Validar o fluxo manualmente com os três agentes já autenticados (Claude principal, Codex CLI, Gemini CLI) — não depende do perfil secundário.
 - [ ] Perfil secundário Claude entra nesse fluxo **quando autenticado** (trilha paralela, ver Etapa A).
 

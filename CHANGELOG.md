@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- `CLAUDE.md`, `AGENTS.md` e `GEMINI.md` documentam o uso dos scripts de memória: quando gravar (convenção, não automação silenciosa), valor correto de `-OriginAgent` por ferramenta (`claude-principal`/`claude-secundario`, `codex`, `gemini`) e exemplos de gravação/consulta. `docs/ROADMAP.md` atualizado (Etapa 3 parcialmente concluída).
 - Scripts `scripts/memory-write.ps1` e `scripts/memory-read.ps1` para gravar e consultar registros em `memory/entries/` seguindo o esquema v1 (validação de `OriginAgent`/`Topic`, sequencial automático, parser de front-matter sem dependências externas, log de auditoria preliminar em `memory/audit.log`). `docs/ROADMAP.md` atualizado (Etapa 2 concluída).
 - Formato v1 da memória compartilhada implementado em `memory/`: Markdown + front-matter YAML em `memory/entries/`, esquema documentado em `memory/README.md`, primeira entrada de exemplo e estrutura `memory/entries/archive/` para arquivamento manual. `docs/ARCHITECTURE.md` e `docs/ROADMAP.md` atualizados para refletir a decisão.
 - Diagnóstico completo de ambiente (versões de CLI, perfis Claude, mecanismos de isolamento `CLAUDE_CONFIG_DIR`/`--profile`/`CODEX_HOME`, estrutura de backups, disponibilidade do Obsidian) registrado em `docs/CHECKPOINT.md`.

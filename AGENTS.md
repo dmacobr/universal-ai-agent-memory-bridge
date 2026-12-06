@@ -6,7 +6,28 @@ Instruções para qualquer agente operando via Codex CLI neste repositório (**U
 
 Bridge de memória e contexto entre duas contas Claude Pro, Codex CLI, Gemini CLI e Obsidian. Objetivo: continuidade de contexto, alternância entre agentes/contas, memória compartilhada e auditoria. Ver [README.md](README.md) e [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-Estado atual: apenas estrutura de diretórios e documentação. Sem integrações funcionais implementadas — confirmar em [docs/CHECKPOINT.md](docs/CHECKPOINT.md) antes de assumir que algum componente existe.
+Estado atual: formato de memória compartilhada (v1) e scripts de leitura/escrita já existem (ver seção "Memória compartilhada" abaixo). Fora isso, confirmar em [docs/CHECKPOINT.md](docs/CHECKPOINT.md) antes de assumir que outro componente existe.
+
+## Memória compartilhada
+
+Use `scripts/memory-write.ps1` e `scripts/memory-read.ps1` (PowerShell 7 — `pwsh`) para gravar e consultar contexto em `memory/entries/`. Esquema completo em [memory/README.md](memory/README.md).
+
+- **Gravação é por convenção, não automação silenciosa.** Grave um registro quando produzir uma decisão, implementação ou descoberta relevante para outros agentes/sessões — não grave trivialidades a cada execução.
+- Sempre use `-OriginAgent codex` ao gravar a partir do Codex CLI.
+- Nunca passe credencial, token ou segredo em `-SessionRef`.
+- Exemplo:
+
+```powershell
+pwsh ./scripts/memory-write.ps1 -OriginAgent codex -Topic nome-do-topico `
+  -Content 'Resumo do que foi feito ou decidido.' -Tags implementacao
+```
+
+- Para consultar contexto de outra sessão/agente antes de uma tarefa:
+
+```powershell
+pwsh ./scripts/memory-read.ps1 -Topic nome-do-topico
+pwsh ./scripts/memory-read.ps1 -OriginAgent claude-principal -Status all
+```
 
 ## Regras de segurança (obrigatórias)
 

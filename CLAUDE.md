@@ -8,7 +8,28 @@ Bridge de memória e contexto entre múltiplos agentes de IA: duas contas Claude
 
 ## Estado atual
 
-Projeto em fase de estruturação documental. **Nenhuma integração funcional entre agentes foi implementada.** Antes de assumir que algo existe (script, conector, formato de memória), confira [docs/CHECKPOINT.md](docs/CHECKPOINT.md) e o estado real dos diretórios `agents/`, `config/`, `memory/`, `scripts/`.
+Formato de memória compartilhada (v1, Markdown + front-matter YAML) e os scripts de leitura/escrita (`scripts/memory-write.ps1`, `scripts/memory-read.ps1`) já existem — ver seção "Memória compartilhada" abaixo. Fora isso, o restante da integração entre agentes (adaptadores, auditoria formal, alternância de conta) ainda não está implementado. Antes de assumir que algo além disso existe, confira [docs/CHECKPOINT.md](docs/CHECKPOINT.md) e o estado real dos diretórios `agents/`, `config/`.
+
+## Memória compartilhada
+
+Use `scripts/memory-write.ps1` e `scripts/memory-read.ps1` (pwsh) para gravar e consultar contexto em `memory/entries/`. Esquema completo em [memory/README.md](memory/README.md).
+
+- **Gravação é por convenção, não automação silenciosa.** Grave um registro quando uma decisão, descoberta ou mudança de estado relevante para outros agentes/sessões acontecer (ex.: decisão de arquitetura, diagnóstico de ambiente, mudança de plano) — não grave trivialidades a cada resposta.
+- Use `-OriginAgent claude-principal` quando a sessão estiver usando o perfil padrão (`$HOME\.claude`), ou `-OriginAgent claude-secundario` quando `CLAUDE_CONFIG_DIR` estiver apontando para `$HOME\.claude-account2`. Se não tiver certeza de qual perfil está ativo, verifique a variável de ambiente `CLAUDE_CONFIG_DIR` antes de gravar.
+- Nunca passe credencial, token ou segredo em `-SessionRef`.
+- Exemplo:
+
+```powershell
+./scripts/memory-write.ps1 -OriginAgent claude-principal -Topic diagnostico-ambiente `
+  -Content 'Resumo da decisão ou descoberta relevante.' -Tags arquitetura,roadmap
+```
+
+- Para consultar antes de iniciar uma tarefa que depende de contexto de outro agente/sessão:
+
+```powershell
+./scripts/memory-read.ps1 -Topic diagnostico-ambiente
+./scripts/memory-read.ps1 -OriginAgent codex -Status all
+```
 
 ## Regras específicas deste repositório
 
