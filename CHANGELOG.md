@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 
 ## [Não lançado]
 
+### Adicionado
+- `docs/GUIA-DE-USO.md`: passo a passo combinado dos dois repositórios (`claude-dev-environment` + este), da máquina nova ao uso diário. Linkado no README deste repo e no README do `claude-dev-environment`.
+
 ### Alterado
 - Trilha paralela A (autenticação do perfil secundário Claude) marcada explicitamente como **pendente**: bloqueada pela falta da segunda assinatura Claude Pro, retomar quando ela existir.
 

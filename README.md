@@ -39,6 +39,7 @@ Vários fatos observados no diagnóstico deste projeto (ver [docs/CHECKPOINT.md]
 
 | Documento | Conteúdo |
 |---|---|
+| [docs/GUIA-DE-USO.md](docs/GUIA-DE-USO.md) | **Comece aqui** — passo a passo prático dos dois repositórios, da máquina nova ao uso diário |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Visão arquitetural do bridge, componentes planejados e fluxo de dados |
 | [docs/CHECKPOINT.md](docs/CHECKPOINT.md) | Estado atual validado do ambiente e pendências |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Próximas etapas planejadas |
