@@ -2,6 +2,8 @@
 
 Projeto para integrar múltiplos agentes de IA (duas contas Claude Pro, OpenAI Codex CLI, Gemini CLI) e o Obsidian em um único fluxo de trabalho, com continuidade de contexto, alternância entre agentes/contas, memória compartilhada e auditoria.
 
+**Repositório:** [github.com/dmacobr/universal-ai-agent-memory-bridge](https://github.com/dmacobr/universal-ai-agent-memory-bridge) (privado)
+
 > **Status:** em fase inicial de estruturação. Nenhuma funcionalidade de integração está implementada ainda. Veja [docs/CHECKPOINT.md](docs/CHECKPOINT.md) para o estado real validado e [docs/ROADMAP.md](docs/ROADMAP.md) para os próximos passos.
 
 ## Objetivo
