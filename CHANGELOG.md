@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 
 ## [Não lançado]
 
+### Adicionado
+- Esquema v1 finalizado de `memory/audit.log` documentado em `memory/README.md` (campos `timestamp`, `action`, `origin_agent`, `entry_id`, `path`); comentário de "preliminar" removido de `scripts/memory-write.ps1`. Etapa 4 do roadmap concluída com escopo reduzido (fonte de verdade da auditoria já é `memory/entries/`+Git, decisão da Etapa 3).
+
 ### Decidido
 - `memory/audit.log` não é versionado — decisão explícita (entrada própria no `.gitignore`, não mais efeito colateral do `*.log` genérico). Fonte de verdade da auditoria é `memory/entries/` versionado no Git; `audit.log` é atalho local/efêmero. Documentado em `memory/README.md`, `docs/ARCHITECTURE.md` e `docs/ROADMAP.md`.
 

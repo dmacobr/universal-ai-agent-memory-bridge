@@ -42,10 +42,11 @@ Mecanismos de isolamento confirmados no diagnóstico (ver [CHECKPOINT.md](CHECKP
 - [x] **Decidido, 2026-12-06:** `memory/audit.log` **não** é versionado — decisão explícita (entrada própria no `.gitignore`, não mais efeito colateral do `*.log` genérico), não adiada pra Etapa 4. Razão: a fonte de verdade da auditoria é `memory/entries/` versionado no Git (front-matter + histórico do Git já identifica quem/quando/o quê, de forma mais confiável que um log editável sem rastro). `audit.log` fica como atalho local/efêmero. Documentado em `memory/README.md` e `docs/ARCHITECTURE.md`. A Etapa 4 segue livre para definir granularidade/formato adicional de auditoria, sem reabrir essa escolha de fonte de verdade.
 - [ ] Perfil secundário Claude entra nesse fluxo **quando autenticado** (trilha paralela, ver Etapa A).
 
-## Etapa 4 — Auditoria
+## Etapa 4 — Auditoria (concluída, 2026-12-06)
 
-- [ ] Definir formato do log de auditoria (ex.: JSONL append-only em `memory/audit.log`, consistente com `.env.example` já previsto).
-- [ ] Garantir que toda escrita feita pelos scripts da Etapa 2 registre entrada de auditoria (quem, quando, o quê, de onde).
+- [x] Definir formato do log de auditoria: JSONL append-only em `memory/audit.log`, esquema finalizado (`timestamp`, `action`, `origin_agent`, `entry_id`, `path`) — ver [memory/README.md](../memory/README.md), seção "Auditoria".
+- [x] Garantir que toda escrita feita pelos scripts da Etapa 2 registre entrada de auditoria (quem, quando, o quê, de onde) — já implementado em `scripts/memory-write.ps1` desde a Etapa 2, comentário de "preliminar" removido agora que o esquema está fechado.
+- Escopo reduzido deliberadamente em relação ao plano original: como a Etapa 3 já decidiu que a fonte de verdade da auditoria é `memory/entries/` versionado no Git (não `audit.log`), não há granularidade adicional a definir aqui — `audit.log` permanece auxiliar local simples, de propósito único (atalho pra escritas recentes).
 
 ## Etapa 5 — Integração com Obsidian (baixo risco primeiro)
 

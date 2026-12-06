@@ -83,4 +83,22 @@ Use `scripts/memory-write.ps1` para gravar e `scripts/memory-read.ps1` para cons
 
 A **fonte de verdade** da auditoria é `memory/entries/` versionado no Git: cada registro já carrega `origin_agent`, `timestamp` e `topic` no front-matter, e o histórico do Git preserva quem criou/alterou o quê e quando — de forma mais confiável que um arquivo de log solto, que pode ser editado sem deixar rastro visível.
 
-`memory/audit.log` (gerado por `scripts/memory-write.ps1` a cada escrita) é **auxiliar local e efêmero, não versionado** (ver `.gitignore`) — decisão explícita, não acidente de regra genérica. Serve só de atalho local para ver escritas recentes sem precisar reparsear todos os arquivos de `memory/entries/`. Formato final de auditoria mais completo (se necessário) é decisão da Etapa 4 do roadmap, e não muda essa decisão sobre o log atual.
+`memory/audit.log` (gerado por `scripts/memory-write.ps1` a cada escrita) é **auxiliar local e efêmero, não versionado** (ver `.gitignore`) — decisão explícita, não acidente de regra genérica. Serve só de atalho local para ver escritas recentes sem precisar reparsear todos os arquivos de `memory/entries/`.
+
+### Esquema do `audit.log` (v1, finalizado)
+
+Uma linha JSON (JSONL) por escrita, sem indentação:
+
+```json
+{"timestamp": "2026-12-06T13:36:44-03:00", "action": "write", "origin_agent": "gemini", "entry_id": "2026-12-06__exemplo__001", "path": "memory/entries/2026-12-06__exemplo__001.md"}
+```
+
+| Campo | Significado |
+|---|---|
+| `timestamp` | Igual ao `timestamp` do registro de memória criado. |
+| `action` | Tipo de operação. Hoje só `"write"` (`scripts/memory-write.ps1`). Reservado para futuros valores (ex.: `"archive"`), se algum script vier a automatizar arquivamento. |
+| `origin_agent` | Igual ao `origin_agent` do registro. |
+| `entry_id` | `id` do registro criado (sem `.md`). |
+| `path` | Caminho relativo ao repositório, `/` como separador. |
+
+Só escritas geram linha de auditoria — leitura (`memory-read.ps1`) é operação read-only e não grava nada, nem em `audit.log` nem em qualquer outro lugar. Não há plano de ampliar esse esquema: qualquer detalhe adicional (sessão, tags, corpo) já está no front-matter do próprio registro, que é a fonte de verdade — ver acima.

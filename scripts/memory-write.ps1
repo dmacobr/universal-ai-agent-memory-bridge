@@ -132,7 +132,8 @@ begin {
         $document = $frontMatter + "`n" + $EntryContent
         Set-Content -LiteralPath $filePath -Value $document -Encoding utf8
 
-        # Formato final do log será definido numa etapa futura de auditoria.
+        # Esquema final v1 do log de auditoria (auxiliar local/efemero, nao
+        # e a fonte de verdade — ver secao "Auditoria" em memory/README.md).
         $auditPath = Join-Path $root 'memory/audit.log'
         $relativePath = [System.IO.Path]::GetRelativePath($root, $filePath).Replace('\', '/')
         $auditRecord = [ordered]@{
