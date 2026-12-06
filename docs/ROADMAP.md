@@ -25,11 +25,12 @@ Mecanismos de isolamento confirmados no diagnóstico (ver [CHECKPOINT.md](CHECKP
 - [x] Definir política de retenção/expiração (arquivamento manual via `status: archived` + mover para `memory/entries/archive/`, sem exclusão automática na v1).
 - [ ] Reavaliar banco local (SQLite) apenas se o volume/consulta justificar, em etapa posterior.
 
-## Etapa 2 — Scripts mínimos de leitura/escrita (`scripts/`)
+## Etapa 2 — Scripts mínimos de leitura/escrita (`scripts/`) (concluída, 2026-12-06)
 
-- [ ] Script PowerShell `memory-write.ps1`: grava um registro estruturado em `memory/` com metadados de origem.
-- [ ] Script PowerShell `memory-read.ps1`: lista/filtra registros por agente, tópico ou período.
-- [ ] Cada escrita gera também uma linha no log de auditoria (ver Etapa 4) — sem exigir banco de dados.
+- [x] Script PowerShell `scripts/memory-write.ps1`: grava um registro estruturado em `memory/entries/` com metadados de origem (`-OriginAgent`, `-Topic`, `-Content`, `-Tags`, `-SessionRef`, `-Related`), valida `OriginAgent` contra o enum e `Topic` contra o formato slug, calcula o sequencial automaticamente e nunca sobrescreve registro existente.
+- [x] Script PowerShell `scripts/memory-read.ps1`: lista/filtra registros por `-OriginAgent`, `-Topic` (exato), `-Tag`, `-Id`, `-Status` (active/archived/all) e `-Since`; parser de front-matter manual (sem dependência de módulo externo, já que PowerShell 7 core não tem `ConvertFrom-Yaml` nativo).
+- [x] Cada escrita gera também uma linha de auditoria **preliminar** em `memory/audit.log` (JSONL) — formato final e granularidade completa ficam para a Etapa 4.
+- Validação feita em diretório temporário isolado (sintaxe, sequencial, filtros, caminhos de erro) — repositório real não foi alterado pelos testes.
 
 ## Etapa 3 — Adaptação dos agentes existentes (`agents/` + `CLAUDE.md`/`AGENTS.md`/`GEMINI.md`)
 
