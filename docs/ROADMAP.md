@@ -52,6 +52,7 @@ Mecanismos de isolamento confirmados no diagnóstico (ver [CHECKPOINT.md](CHECKP
 
 - [x] Criar vault Obsidian apontando diretamente para `memory/` deste repositório — **concluído, 2026-12-06**: vault aberto em `memory/` (não na raiz do repo — primeira tentativa abriu a pasta errada, corrigida), sem plugins, só leitura/edição humana. `memory/.obsidian/` gerado localmente, já cobertos pela regra genérica `.obsidian/` do `.gitignore` (confirmado: não aparece em `git status`). Registro em `obsidian.json` (`%APPDATA%\obsidian\obsidian.json`, fora do repositório) limpo da entrada fantasma criada pela tentativa errada.
 - [ ] Avaliar, só depois de validado o uso básico, plugins da comunidade (ex.: Local REST API, Dataview) para automação — exige aprovação explícita antes de instalar qualquer plugin.
+- [x] Obsidian mantido atualizado na máquina (1.14.4 → 1.15.1) e passa a ter checagem de atualização automática no `claude-dev-environment` (ver seção abaixo) — não depende mais de atualização manual.
 
 ## Etapa 6 — Testes e validação
 
@@ -71,6 +72,15 @@ Mecanismos de isolamento confirmados no diagnóstico (ver [CHECKPOINT.md](CHECKP
 - [x] Testado: `CODEX_HOME` distinto isola **completamente** a conta, incluindo `auth.json` — não é só config. Com `CODEX_HOME` apontando para um diretório novo (persistente, fora de `%TEMP%`), `codex login status` reporta `Not logged in`, sem ler nem vazar o `auth.json` da conta real; a conta real (`$HOME\.codex\auth.json`) ficou intocada (mtime confirmado igual antes/depois). `--profile` continua sendo algo diferente: só troca `.config.toml` *dentro* de um `CODEX_HOME` já fixo, não isola conta.
 - **Ressalva encontrada:** `CODEX_HOME` sob `%TEMP%` (ex.: `mktemp -d`) gera aviso (`Refusing to create helper binaries under temporary dir`) e não cria os PATH aliases — para uso real, usar diretório persistente (ex.: `$HOME\.codex-account2`, mesmo padrão já adotado para o perfil secundário Claude), nunca a pasta temporária do sistema.
 - Confirma que, se/quando uma segunda conta Codex for necessária, o mecanismo oficial e testado é `CODEX_HOME=<diretório persistente dedicado> codex login` — sem copiar credenciais, mesmo padrão do `CLAUDE_CONFIG_DIR`.
+
+## Manutenção do claude-dev-environment (2026-12-06, concluída)
+
+Fora deste repositório, mas registrada aqui por afetar diretamente os pré-requisitos do Memory Bridge (ver [CHECKPOINT.md](CHECKPOINT.md) para os detalhes completos):
+
+- [x] Obsidian atualizado via `winget upgrade` (1.14.4 → 1.15.1); `manifests/tools.json` corrigido para refletir a versão real.
+- [x] `bootstrap.ps1` ganhou `Offer-ObsidianUpdate` (mesmo padrão de prompt/catálogo dos demais tools gerenciados) — bump 7.3 → 7.4. Validado só por sintaxe; caminho de upgrade real não foi exercitado (nada pendente no momento do teste).
+- [x] `~/.claude/CLAUDE.md` sincronizado para `claude/CLAUDE.md` do repositório via `sync-push.ps1` — resolve divergência de longa data mais as notas desta sessão sobre limitação de escopo por projeto do Gemini/Codex.
+- [x] `doctor.ps1` final: 28 saudável, 2 avisos esperados (Python 3.11 vs. 3.12, auth AGY não inferida por design), 0 falhas.
 
 ## Fora de escopo por ora
 
