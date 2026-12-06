@@ -2,6 +2,23 @@
 
 > **Nota de status:** este documento descreve a arquitetura **planejada**. Nenhum dos componentes abaixo está implementado ainda — apenas a estrutura de diretórios existe. Ver [CHECKPOINT.md](CHECKPOINT.md) para o que é fato verificado hoje.
 
+## Relação com claude-dev-environment
+
+Este projeto é a camada **seguinte** a [dmacobr/claude-dev-environment](https://github.com/dmacobr/claude-dev-environment) (provisionamento de máquina: instala/atualiza/repara Claude Code, Codex CLI, Google Antigravity CLI, plugins e MCP servers, sem sincronizar credenciais). O Memory Bridge pressupõe essa camada já provisionada e saudável, e não a reimplementa:
+
+```
+┌──────────────────────────────────┐
+│  claude-dev-environment           │   Camada 0 — provisiona a máquina
+│  (instala, atualiza, repara)       │   (fora deste repositório)
+└──────────────────┬────────────────┘
+                   │ assume já pronto
+                   ▼
+┌──────────────────────────────────┐
+│  universal-ai-agent-memory-bridge │   Camada 1 — memória/contexto
+│  (este repositório)                │   compartilhado entre agentes
+└──────────────────────────────────┘
+```
+
 ## Visão geral
 
 O Memory Bridge conecta múltiplos agentes de IA — que hoje não compartilham estado entre si — a uma camada comum de memória e auditoria, sem jamais misturar ou expor as credenciais de cada agente/conta.

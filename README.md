@@ -6,6 +6,12 @@ Projeto para integrar múltiplos agentes de IA (duas contas Claude Pro, OpenAI C
 
 > **Status:** em fase inicial de estruturação. Nenhuma funcionalidade de integração está implementada ainda. Veja [docs/CHECKPOINT.md](docs/CHECKPOINT.md) para o estado real validado e [docs/ROADMAP.md](docs/ROADMAP.md) para os próximos passos.
 
+## Relação com o projeto anterior
+
+Este projeto é a **sequência** de [dmacobr/claude-dev-environment](https://github.com/dmacobr/claude-dev-environment): aquele repositório provisiona a máquina (instala/atualiza/repara Claude Code, Codex CLI, Google Antigravity CLI, plugins Claude, Agent Skills e servidores MCP — sem nunca sincronizar credenciais). O Memory Bridge **assume que essa camada já existe e está saudável** e constrói em cima dela a camada de memória/contexto compartilhado entre os agentes. Não reimplementa nem substitui nada do bootstrap — não instala, atualiza ou repara ferramenta alguma.
+
+Vários fatos observados no diagnóstico deste projeto (ver [docs/CHECKPOINT.md](docs/CHECKPOINT.md)) vêm diretamente de lá: Google Antigravity CLI já instalado e autenticado, plugins Claude (`caveman`, `superpowers`, etc.) e os servidores MCP (Context7, GitHub, Codex CLI, Gemini CLI, Playwright, DigitalOcean) disponíveis nesta sessão.
+
 ## Objetivo
 
 - Permitir que diferentes agentes (Claude principal, Claude secundário, Codex CLI, Gemini CLI) compartilhem contexto de trabalho sem duplicar esforço.

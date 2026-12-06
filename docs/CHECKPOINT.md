@@ -1,8 +1,16 @@
 # Checkpoint — Estado atual do projeto
 
-Última atualização: 2026-12-06 (validação real do fluxo multiagente, terceira sessão).
+Última atualização: 2026-12-06 (relação com claude-dev-environment, quarta sessão).
 
 Convenção deste documento: cada item é marcado como **[FATO VALIDADO]** (confirmado nesta sessão, por verificação direta do ambiente) ou **[NÃO VALIDADO]** (informação repassada pelo usuário/checkpoint anterior, ainda não confirmada diretamente, ou pendente de ação).
+
+## Relação com claude-dev-environment (2026-12-06, quarta sessão)
+
+Este projeto é a sequência de [dmacobr/claude-dev-environment](https://github.com/dmacobr/claude-dev-environment) (repositório público do usuário) — bootstrap que provisiona a máquina: instala/atualiza/repara Claude Code, Codex CLI, Google Antigravity CLI, plugins Claude e servidores MCP, sem sincronizar credenciais. Isso explica diversos fatos já registrados abaixo nesta sessão sem explicação na época:
+
+- **[FATO VALIDADO]** Google Antigravity CLI (`agy`) já instalado e autenticado nesta máquina antes desta sessão — provisionado por aquele bootstrap, não por este projeto.
+- **[FATO VALIDADO]** Plugins Claude (`caveman`, `superpowers`, `claude-md-management`, `code-simplifier`, `security-guidance`) e servidores MCP (Context7, GitHub, Codex CLI, Gemini CLI, Playwright, DigitalOcean) disponíveis nesta sessão — mesma lista gerenciada pelo bootstrap daquele repositório.
+- **[NÃO VALIDADO]** O mecanismo de backup com manifesto SHA256 + `rollback.ps1` em `$HOME\.claude\ai-memory-bridge\backups` (ver checkpoint de 30/11 abaixo) **não** vem dos scripts versionados de `claude-dev-environment` (`export-current.ps1`, `sync-push.ps1` só calculam um SHA256 de comparação do `CLAUDE.md`, não geram esse formato de manifesto) — origem permanece a mesma já registrada: sessão anterior deste próprio projeto, não daquele.
 
 ## Checkpoint anterior (30/11/2026)
 

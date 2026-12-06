@@ -6,6 +6,8 @@ Este arquivo complementa as instruções globais do usuário (`~/.claude/CLAUDE.
 
 Bridge de memória e contexto entre múltiplos agentes de IA: duas contas Claude Pro, OpenAI Codex CLI, Gemini CLI e Obsidian. Ver [README.md](README.md) e [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) para visão completa.
 
+**Sequência de [dmacobr/claude-dev-environment](https://github.com/dmacobr/claude-dev-environment).** Aquele repositório é quem instala/atualiza/repara Claude Code, Codex CLI, Google Antigravity CLI, plugins e MCP servers nesta máquina. Este repositório **assume** essa camada já provisionada — nunca instala, atualiza ou repara ferramenta alguma (reforça a regra já existente de "não instalar dependências" abaixo: isso é explicitamente trabalho do outro repositório, não deste).
+
 ## Estado atual
 
 Formato de memória compartilhada (v1, Markdown + front-matter YAML) e os scripts de leitura/escrita (`scripts/memory-write.ps1`, `scripts/memory-read.ps1`) já existem — ver seção "Memória compartilhada" abaixo. Fora isso, o restante da integração entre agentes (adaptadores, auditoria formal, alternância de conta) ainda não está implementado. Antes de assumir que algo além disso existe, confira [docs/CHECKPOINT.md](docs/CHECKPOINT.md) e o estado real dos diretórios `agents/`, `config/`.
