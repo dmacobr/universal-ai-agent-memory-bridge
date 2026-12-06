@@ -1,6 +1,15 @@
 # Checkpoint — Estado atual do projeto
 
-Última atualização: 2026-12-06 (Trilha paralela B — isolamento de conta Codex, quinta sessão).
+Última atualização: 2026-12-06 (manutenção do claude-dev-environment, sexta sessão).
+
+## Manutenção do claude-dev-environment (2026-12-06, sexta sessão)
+
+Fora deste repositório, mas registrado aqui por afetar diretamente os pré-requisitos do Memory Bridge (ver "Relação com claude-dev-environment" acima):
+
+- **[FATO VALIDADO]** Obsidian atualizado na máquina via `winget upgrade`: 1.14.4 → 1.15.1. `manifests/tools.json` do `claude-dev-environment` corrigido (`referenceProductVersion` estava desatualizado em `1.14.4.0`).
+- **[FATO VALIDADO]** `bootstrap.ps1` do `claude-dev-environment` ganhou `Offer-ObsidianUpdate` (mesmo padrão de catálogo/prompt dos demais tools gerenciados, com re-checagem por caminho de arquivo em vez de `Test-CommandHealth`) — bootstrap bump 7.3 → 7.4. Só validado por sintaxe, não executado de ponta a ponta (sem update pendente no momento do teste, então o caminho de prompt/upgrade real não foi exercitado).
+- **[FATO VALIDADO]** `~/.claude/CLAUDE.md` (global) sincronizado para `claude-dev-environment/claude/CLAUDE.md` via `scripts/sync-push.ps1` — resolve divergência de longa data (framing "delegate by default", tabelas de red flags, regra do Playwright) mais as duas notas desta sessão sobre limitação de escopo por projeto do Gemini/Codex.
+- **[FATO VALIDADO]** `doctor.ps1` final, rodado de verdade: **28 saudável, 2 avisos, 0 falhas**, exit code 0. Avisos restantes são esperados por design: Python default 3.11.5 (não 3.12, PATH preservado de propósito) e autenticação AGY intencionalmente não inferida.
 
 ## Trilha paralela B — CODEX_HOME isola conta completa (2026-12-06, quinta sessão)
 
