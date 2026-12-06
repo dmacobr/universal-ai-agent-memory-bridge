@@ -2,53 +2,70 @@
 
 > Planejamento de alto nível. Datas não são compromissos — apenas sequenciamento lógico. Nenhum item aqui está implementado; ver [CHECKPOINT.md](CHECKPOINT.md) para o estado real.
 
-## Etapa 0 — Documentação e base (esta etapa, 2026-12-06)
+## Replanejamento (2026-12-06, pós-diagnóstico)
+
+A autenticação do perfil secundário Claude foi **adiada pelo usuário** e deixa de ser pré-requisito das etapas seguintes. O plano anterior tratava "Autenticação e preparação de contas" como Etapa 1 bloqueante; isso foi revisto: autenticação passa a ser uma trilha **paralela e opcional**, e o core do Memory Bridge (formato de memória, adaptadores, auditoria) pode avançar com apenas a conta principal Claude autenticada, usando Codex CLI e Gemini CLI (já autenticados) para validar a troca de agente desde já.
+
+Mecanismos de isolamento confirmados no diagnóstico (ver [CHECKPOINT.md](CHECKPOINT.md)):
+- Claude Code: variável `CLAUDE_CONFIG_DIR` (oficial, isolamento completo de credenciais/config/sessão).
+- Codex CLI: flag `--profile` (isola config) + variável `CODEX_HOME` (isolaria conta completa — comportamento ainda não testado).
+- Gemini CLI: mecanismo equivalente não identificado; não é necessidade atual do projeto (só há uma conta Gemini).
+
+## Etapa 0 — Documentação e base (concluída, 2026-12-06)
 
 - [x] Criar documentação inicial do projeto (`README.md`, `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `CHANGELOG.md`, `.env.example`, `docs/*`).
 - [x] Revisar `.gitignore`.
+- [x] Push para repositório remoto privado (`github.com/dmacobr/universal-ai-agent-memory-bridge`).
+- [x] Diagnóstico de ambiente (versões, perfis, isolamento, backups, Obsidian).
 
-## Etapa 1 — Autenticação e preparação de contas (depende de aprovação explícita do usuário)
+## Etapa 1 — Formato da memória compartilhada (não bloqueada por autenticação)
 
-- [ ] Autenticar perfil secundário Claude (`$HOME\.claude-account2`), sem copiar credenciais da conta principal.
-- [ ] Validar que Codex CLI e Gemini CLI estão corretamente configurados e autenticados.
-- [ ] Confirmar isolamento de credenciais entre todos os agentes/contas.
+- [ ] Adotar, na primeira versão, arquivos de texto versionáveis em `memory/` (Markdown com front-matter YAML: origem, agente, timestamp, tópico) em vez de banco local — reduz dependências e facilita diff/revisão no Git.
+- [ ] Definir esquema mínimo de um registro de memória (origem, timestamp, conteúdo, contexto, tags).
+- [ ] Definir política de retenção/expiração (ex.: arquivamento manual, sem exclusão automática na v1).
+- [ ] Reavaliar banco local (SQLite) apenas se o volume/consulta justificar, em etapa posterior.
 
-## Etapa 2 — Definição do formato de memória compartilhada
+## Etapa 2 — Scripts mínimos de leitura/escrita (`scripts/`)
 
-- [ ] Decidir formato de armazenamento em `memory/` (arquivo estruturado vs. banco local).
-- [ ] Definir esquema mínimo de um registro de memória (origem, timestamp, conteúdo, contexto).
-- [ ] Definir política de retenção/expiração.
+- [ ] Script PowerShell `memory-write.ps1`: grava um registro estruturado em `memory/` com metadados de origem.
+- [ ] Script PowerShell `memory-read.ps1`: lista/filtra registros por agente, tópico ou período.
+- [ ] Cada escrita gera também uma linha no log de auditoria (ver Etapa 4) — sem exigir banco de dados.
 
-## Etapa 3 — Adaptadores de agente (`agents/`)
+## Etapa 3 — Adaptação dos agentes existentes (`agents/` + `CLAUDE.md`/`AGENTS.md`/`GEMINI.md`)
 
-- [ ] Especificar interface comum que cada adaptador deve implementar (ler contexto, escrever contexto, reportar auditoria).
-- [ ] Implementar adaptador para Claude (conta principal).
-- [ ] Implementar adaptador para Claude (conta secundária).
-- [ ] Implementar adaptador para Codex CLI.
-- [ ] Implementar adaptador para Gemini CLI.
+- [ ] Documentar, em cada arquivo de instrução de agente, como e quando consultar/gravar em `memory/` usando os scripts da Etapa 2 (convenção de uso, não automação silenciosa).
+- [ ] Validar o fluxo manualmente com os três agentes já autenticados (Claude principal, Codex CLI, Gemini CLI) — não depende do perfil secundário.
+- [ ] Perfil secundário Claude entra nesse fluxo **quando autenticado** (trilha paralela, ver Etapa A).
 
 ## Etapa 4 — Auditoria
 
-- [ ] Definir formato do log de auditoria.
-- [ ] Implementar registro de auditoria em todas as operações de leitura/escrita da memória compartilhada.
+- [ ] Definir formato do log de auditoria (ex.: JSONL append-only em `memory/audit.log`, consistente com `.env.example` já previsto).
+- [ ] Garantir que toda escrita feita pelos scripts da Etapa 2 registre entrada de auditoria (quem, quando, o quê, de onde).
 
-## Etapa 5 — Alternância entre agentes/contas
+## Etapa 5 — Integração com Obsidian (baixo risco primeiro)
 
-- [ ] Definir mecanismo de alternância (script orquestrador, CLI unificada, ou outro).
-- [ ] Garantir que a alternância preserva o contexto corrente na memória compartilhada.
+- [ ] Criar vault Obsidian apontando diretamente para `memory/` deste repositório (sem plugins, só leitura/edição humana) — opção de menor risco e sem instalação adicional, já que Obsidian está instalado.
+- [ ] Avaliar, só depois de validado o uso básico, plugins da comunidade (ex.: Local REST API, Dataview) para automação — exige aprovação explícita antes de instalar qualquer plugin.
 
-## Etapa 6 — Integração com Obsidian
+## Etapa 6 — Testes e validação
 
-- [ ] Definir forma de integração (plugin, exportação periódica, leitura direta de vault).
-- [ ] Implementar sincronização unidirecional ou bidirecional entre memória compartilhada e vault.
+- [ ] Criar testes para os scripts de leitura/escrita de memória em `tests/`.
+- [ ] Validar cenário real de alternância entre Claude, Codex e Gemini preservando contexto na memória compartilhada.
 
-## Etapa 7 — Testes e validação
+## Trilha paralela A — Autenticação do perfil secundário Claude (opcional, não bloqueante)
 
-- [ ] Criar testes automatizados em `tests/` para a camada de bridge.
-- [ ] Validar fluxo completo com cenário real de alternância entre dois agentes.
+- [ ] Quando o usuário decidir seguir: autenticar via `CLAUDE_CONFIG_DIR=$HOME\.claude-account2 claude login` (mecanismo oficial, sem copiar credenciais da conta principal).
+- [ ] Antes de autenticar, revisar os dois arquivos `.claude.json.backup.*` já existentes em `$HOME\.claude-account2\backups` (origem ainda não identificada) para confirmar que o diretório está no estado esperado.
+- [ ] Após autenticado, validar isolamento (sessão/credencial do perfil 2 não aparece no perfil principal e vice-versa).
+
+## Trilha paralela B — Isolamento completo de conta no Codex CLI (opcional)
+
+- [ ] Testar se `CODEX_HOME` distinto por conta isola também `auth.json` (hoje confirmado apenas que `--profile` isola config via `.config.toml`).
+- [ ] Só necessário se/quando houver uma segunda conta Codex — não é o caso hoje.
 
 ## Fora de escopo por ora
 
 - Qualquer automação de autenticação de contas.
 - Qualquer alteração em configuração global do sistema fora deste repositório.
 - Backup/rollback fora do mecanismo já existente em `$HOME\.claude\ai-memory-bridge\backups` (reutilizar, não substituir, salvo decisão explícita em contrário).
+- Instalação de plugins do Obsidian ou qualquer outra dependência nova sem aprovação explícita.

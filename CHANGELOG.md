@@ -5,8 +5,13 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- Diagnóstico completo de ambiente (versões de CLI, perfis Claude, mecanismos de isolamento `CLAUDE_CONFIG_DIR`/`--profile`/`CODEX_HOME`, estrutura de backups, disponibilidade do Obsidian) registrado em `docs/CHECKPOINT.md`.
+- Replanejamento do `docs/ROADMAP.md`: autenticação do perfil secundário Claude passa de bloqueante para trilha paralela opcional; nova sequência prioriza formato de memória em arquivos de texto, scripts mínimos de leitura/escrita e integração Obsidian sem plugins na primeira fase.
+
+### Adicionado (sessão anterior)
 - Estrutura inicial de documentação do projeto: `README.md`, `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.env.example`, `docs/ARCHITECTURE.md`, `docs/CHECKPOINT.md`, `docs/ROADMAP.md`, `docs/SECURITY.md`.
 - Revisão do `.gitignore` inicial.
+- Push para repositório remoto privado `github.com/dmacobr/universal-ai-agent-memory-bridge`.
 
 ## [2026-11-30] — Checkpoint de ambiente (pré-documentação)
 
