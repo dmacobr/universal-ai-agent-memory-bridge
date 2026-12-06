@@ -5,6 +5,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- `tests/test-memory-scripts.ps1`: suíte de testes sem dependência externa (Pester 3.4.0 disponível na máquina era antigo/inconsistente com evitar nova dependência) para `scripts/memory-write.ps1`/`memory-read.ps1`. 10 casos, roda em diretório temporário isolado, 10 passou/0 falhou. Etapa 6 do roadmap concluída (a validação de alternância real entre os três agentes já tinha sido feita na Etapa 3).
+
+### Adicionado
 - Vault Obsidian aberto em `memory/` (sem plugins), primeira parte da Etapa 5 do roadmap. `memory/.obsidian/` já coberto pelo `.gitignore` existente.
 
 ### Adicionado
