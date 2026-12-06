@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- Formato v1 da memória compartilhada implementado em `memory/`: Markdown + front-matter YAML em `memory/entries/`, esquema documentado em `memory/README.md`, primeira entrada de exemplo e estrutura `memory/entries/archive/` para arquivamento manual. `docs/ARCHITECTURE.md` e `docs/ROADMAP.md` atualizados para refletir a decisão.
 - Diagnóstico completo de ambiente (versões de CLI, perfis Claude, mecanismos de isolamento `CLAUDE_CONFIG_DIR`/`--profile`/`CODEX_HOME`, estrutura de backups, disponibilidade do Obsidian) registrado em `docs/CHECKPOINT.md`.
 - Replanejamento do `docs/ROADMAP.md`: autenticação do perfil secundário Claude passa de bloqueante para trilha paralela opcional; nova sequência prioriza formato de memória em arquivos de texto, scripts mínimos de leitura/escrita e integração Obsidian sem plugins na primeira fase.
 

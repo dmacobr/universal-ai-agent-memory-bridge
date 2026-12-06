@@ -18,11 +18,11 @@ Mecanismos de isolamento confirmados no diagnóstico (ver [CHECKPOINT.md](CHECKP
 - [x] Push para repositório remoto privado (`github.com/dmacobr/universal-ai-agent-memory-bridge`).
 - [x] Diagnóstico de ambiente (versões, perfis, isolamento, backups, Obsidian).
 
-## Etapa 1 — Formato da memória compartilhada (não bloqueada por autenticação)
+## Etapa 1 — Formato da memória compartilhada (concluída, 2026-12-06)
 
-- [ ] Adotar, na primeira versão, arquivos de texto versionáveis em `memory/` (Markdown com front-matter YAML: origem, agente, timestamp, tópico) em vez de banco local — reduz dependências e facilita diff/revisão no Git.
-- [ ] Definir esquema mínimo de um registro de memória (origem, timestamp, conteúdo, contexto, tags).
-- [ ] Definir política de retenção/expiração (ex.: arquivamento manual, sem exclusão automática na v1).
+- [x] Adotar, na primeira versão, arquivos de texto versionáveis em `memory/` (Markdown com front-matter YAML: origem, agente, timestamp, tópico) em vez de banco local — reduz dependências e facilita diff/revisão no Git.
+- [x] Definir esquema mínimo de um registro de memória (origem, timestamp, conteúdo, contexto, tags) — ver [memory/README.md](../memory/README.md).
+- [x] Definir política de retenção/expiração (arquivamento manual via `status: archived` + mover para `memory/entries/archive/`, sem exclusão automática na v1).
 - [ ] Reavaliar banco local (SQLite) apenas se o volume/consulta justificar, em etapa posterior.
 
 ## Etapa 2 — Scripts mínimos de leitura/escrita (`scripts/`)

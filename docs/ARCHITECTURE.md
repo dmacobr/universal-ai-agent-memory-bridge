@@ -42,7 +42,7 @@ Um adaptador por agente/conta, responsável por:
 Agentes previstos: Claude (conta principal), Claude (conta secundária), Codex CLI, Gemini CLI. Obsidian é tratado como consumidor/editor humano da memória, não como agente autônomo.
 
 ### 2. Memória compartilhada (`memory/`)
-Armazenamento de contexto persistente entre sessões e entre agentes. Formato de armazenamento (arquivos estruturados, banco local, etc.) ainda não decidido — a decidir no roadmap.
+Armazenamento de contexto persistente entre sessões e entre agentes. **Formato v1 decidido e implementado:** arquivos Markdown com front-matter YAML em `memory/entries/` (sem banco de dados nesta fase). Esquema completo, convenção de nome de arquivo e ciclo de vida/arquivamento documentados em [memory/README.md](../memory/README.md). Gravação ainda manual — scripts de leitura/escrita ficam para a próxima etapa (ver [ROADMAP.md](ROADMAP.md)).
 
 ### 3. Configuração (`config/`)
 Configuração do bridge (mapeamento de agentes, políticas de alternância, caminhos). Não contém segredos — segredos ficam fora do repositório (ver [SECURITY.md](SECURITY.md)) e são referenciados via variáveis de ambiente (`.env`, baseado em [.env.example](../.env.example)).
@@ -63,9 +63,13 @@ Testes automatizados da camada de bridge. Nenhum teste existe ainda.
 - **Reversibilidade:** qualquer escrita relevante deve ser recuperável via backup/rollback.
 - **Menor privilégio:** cada adaptador de agente só acessa o que precisa da memória compartilhada, não o ambiente de configuração de outros agentes.
 
+## Decisões já tomadas
+
+- **Formato da memória compartilhada (v1):** Markdown + front-matter YAML em `memory/entries/`, sem banco de dados. Ver [memory/README.md](../memory/README.md).
+- **Isolamento entre perfis Claude:** variável de ambiente `CLAUDE_CONFIG_DIR` (mecanismo oficial, confirmado em diagnóstico — ver [CHECKPOINT.md](CHECKPOINT.md)).
+
 ## Decisões ainda não tomadas
 
-- Formato de armazenamento da memória compartilhada (arquivo estruturado vs. banco local).
 - Mecanismo de alternância entre agentes/contas (CLI unificada, script orquestrador, etc.).
 - Formato e granularidade do log de auditoria.
 - Forma de integração do Obsidian (plugin, exportação periódica, leitura direta de vault).

@@ -1,0 +1,80 @@
+# Memória compartilhada — formato (v1)
+
+Implementa a Etapa 1 do [roadmap](../docs/ROADMAP.md): memória em **arquivos de texto versionáveis** (Markdown + front-matter YAML), sem banco de dados nesta fase. Decisão registrada também em [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md).
+
+## Por que texto em vez de banco
+
+- Diffável e revisável no Git — toda mudança de contexto fica no histórico do repositório.
+- Sem dependência nova (nenhuma instalação de banco).
+- Fácil de ler/editar manualmente por humano ou por qualquer um dos agentes (Claude, Codex, Gemini), sem parser dedicado.
+- Migração para banco local (SQLite), se algum dia necessária por volume ou busca, pode ler estes mesmos arquivos como fonte — não é um impeditivo.
+
+## Estrutura de diretórios
+
+```
+memory/
+├── README.md          # este arquivo — especificação do formato
+├── entries/            # registros de memória ativos
+│   └── archive/        # registros arquivados manualmente (ver "Ciclo de vida")
+├── private/            # dados privados por agente/sessão — ignorado pelo Git (.gitignore)
+└── runtime/             # estado efêmero/temporário — ignorado pelo Git (.gitignore)
+```
+
+`private/` e `runtime/` já estão listados no `.gitignore` da raiz e não devem conter nada que precise ser compartilhado entre agentes — são escape hatches para estado local que não deve ir pro repositório.
+
+## Convenção de nome de arquivo
+
+```
+memory/entries/<AAAA-MM-DD>__<topico-slug>__<sequencial-3-digitos>.md
+```
+
+- `AAAA-MM-DD`: data de criação do registro (facilita ordenação cronológica no filesystem).
+- `topico-slug`: slug curto em minúsculas, palavras separadas por hífen, sem acentos.
+- `sequencial-3-digitos`: `001`, `002`, ... — reinicia por combinação data+tópico, evita colisão quando múltiplos registros do mesmo tópico no mesmo dia.
+
+Exemplo: `2026-12-06__formato-memoria-compartilhada__001.md`
+
+## Esquema do front-matter
+
+Todo arquivo em `memory/entries/` (e `memory/entries/archive/`) começa com front-matter YAML:
+
+```yaml
+---
+id: 2026-12-06__formato-memoria-compartilhada__001   # igual ao nome do arquivo, sem .md
+origin_agent: claude-principal   # claude-principal | claude-secundario | codex | gemini | humano
+session_ref: ""                  # opcional — identificador de sessão de origem, nunca um segredo
+timestamp: 2026-12-06T00:00:00-03:00   # ISO 8601 com timezone, momento de criação do registro
+topic: formato-memoria-compartilhada    # mesmo slug usado no nome do arquivo
+tags: [memoria, arquitetura, roadmap]   # lista livre, usada para busca/filtragem manual
+status: active                   # active | archived
+related: []                      # opcional — lista de outros "id" relacionados
+---
+```
+
+Campos obrigatórios: `id`, `origin_agent`, `timestamp`, `topic`, `status`.
+Campos opcionais: `session_ref`, `tags`, `related`.
+
+### Valores válidos de `origin_agent`
+
+| Valor | Significado |
+|---|---|
+| `claude-principal` | Claude Code, perfil/conta principal |
+| `claude-secundario` | Claude Code, perfil/conta secundário (`CLAUDE_CONFIG_DIR` dedicado) |
+| `codex` | OpenAI Codex CLI |
+| `gemini` | Gemini CLI |
+| `humano` | Registro criado/editado diretamente pelo usuário, sem agente |
+
+### Corpo do arquivo
+
+Markdown livre após o front-matter. Convenção recomendada (não obrigatória): primeira linha do corpo é um resumo de uma frase; o restante detalha contexto, decisões e links para arquivos/commits relevantes do repositório em questão.
+
+## Ciclo de vida / retenção (v1)
+
+- Todo registro novo nasce com `status: active` em `memory/entries/`.
+- Não há expiração ou exclusão automática nesta versão.
+- Arquivamento é manual: quando um registro deixa de ser contexto relevante no dia a dia, mover o arquivo para `memory/entries/archive/` e atualizar `status: archived` no front-matter. O conteúdo é preservado (nunca excluído) para auditoria/histórico — exclusão definitiva só por decisão explícita do usuário.
+- Revisão deste esquema (ex.: adoção de banco local para busca) é tratada como decisão de arquitetura futura, não implementada agora.
+
+## Quem grava aqui
+
+Nesta etapa o formato está definido, mas a gravação ainda é manual (criar o arquivo seguindo este esquema). Scripts de leitura/escrita (`scripts/memory-write.ps1`, `scripts/memory-read.ps1`) e a convenção de uso por cada agente (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) são a próxima etapa do roadmap — ver Etapa 2 e Etapa 3 em [docs/ROADMAP.md](../docs/ROADMAP.md).
