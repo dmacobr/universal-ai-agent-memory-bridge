@@ -5,6 +5,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 ## [Não lançado]
 
 ### Adicionado
+- Trilha paralela B concluída: confirmado por teste real que `CODEX_HOME` isola conta Codex completa (incluindo `auth.json`, não só config) — documentado em `docs/CHECKPOINT.md` e `docs/ROADMAP.md`. Achado: usar diretório persistente, nunca `%TEMP%` (gera aviso e pula criação de PATH aliases).
+
+### Adicionado
 - Posicionamento explícito deste projeto como sequência de [dmacobr/claude-dev-environment](https://github.com/dmacobr/claude-dev-environment) (camada de provisionamento de máquina): documentado em `README.md`, `docs/ARCHITECTURE.md`, `docs/CHECKPOINT.md` e `CLAUDE.md`. Conecta fatos já observados (Antigravity pré-instalado/autenticado, plugins e MCP servers desta sessão) à origem real deles.
 
 ### Adicionado

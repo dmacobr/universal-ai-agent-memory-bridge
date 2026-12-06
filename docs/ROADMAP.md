@@ -8,7 +8,7 @@ A autenticação do perfil secundário Claude foi **adiada pelo usuário** e dei
 
 Mecanismos de isolamento confirmados no diagnóstico (ver [CHECKPOINT.md](CHECKPOINT.md)):
 - Claude Code: variável `CLAUDE_CONFIG_DIR` (oficial, isolamento completo de credenciais/config/sessão).
-- Codex CLI: flag `--profile` (isola config) + variável `CODEX_HOME` (isolaria conta completa — comportamento ainda não testado).
+- Codex CLI: flag `--profile` (isola config) + variável `CODEX_HOME` (isolamento completo de conta, **confirmado** — ver Trilha paralela B).
 - Gemini CLI: mecanismo equivalente não identificado; não é necessidade atual do projeto (só há uma conta Gemini).
 
 ## Etapa 0 — Documentação e base (concluída, 2026-12-06)
@@ -64,10 +64,11 @@ Mecanismos de isolamento confirmados no diagnóstico (ver [CHECKPOINT.md](CHECKP
 - [ ] Antes de autenticar, revisar os dois arquivos `.claude.json.backup.*` já existentes em `$HOME\.claude-account2\backups` (origem ainda não identificada) para confirmar que o diretório está no estado esperado.
 - [ ] Após autenticado, validar isolamento (sessão/credencial do perfil 2 não aparece no perfil principal e vice-versa).
 
-## Trilha paralela B — Isolamento completo de conta no Codex CLI (opcional)
+## Trilha paralela B — Isolamento completo de conta no Codex CLI (concluída, 2026-12-06)
 
-- [ ] Testar se `CODEX_HOME` distinto por conta isola também `auth.json` (hoje confirmado apenas que `--profile` isola config via `.config.toml`).
-- [ ] Só necessário se/quando houver uma segunda conta Codex — não é o caso hoje.
+- [x] Testado: `CODEX_HOME` distinto isola **completamente** a conta, incluindo `auth.json` — não é só config. Com `CODEX_HOME` apontando para um diretório novo (persistente, fora de `%TEMP%`), `codex login status` reporta `Not logged in`, sem ler nem vazar o `auth.json` da conta real; a conta real (`$HOME\.codex\auth.json`) ficou intocada (mtime confirmado igual antes/depois). `--profile` continua sendo algo diferente: só troca `.config.toml` *dentro* de um `CODEX_HOME` já fixo, não isola conta.
+- **Ressalva encontrada:** `CODEX_HOME` sob `%TEMP%` (ex.: `mktemp -d`) gera aviso (`Refusing to create helper binaries under temporary dir`) e não cria os PATH aliases — para uso real, usar diretório persistente (ex.: `$HOME\.codex-account2`, mesmo padrão já adotado para o perfil secundário Claude), nunca a pasta temporária do sistema.
+- Confirma que, se/quando uma segunda conta Codex for necessária, o mecanismo oficial e testado é `CODEX_HOME=<diretório persistente dedicado> codex login` — sem copiar credenciais, mesmo padrão do `CLAUDE_CONFIG_DIR`.
 
 ## Fora de escopo por ora
 

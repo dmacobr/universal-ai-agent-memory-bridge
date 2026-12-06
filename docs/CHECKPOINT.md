@@ -1,6 +1,12 @@
 # Checkpoint — Estado atual do projeto
 
-Última atualização: 2026-12-06 (relação com claude-dev-environment, quarta sessão).
+Última atualização: 2026-12-06 (Trilha paralela B — isolamento de conta Codex, quinta sessão).
+
+## Trilha paralela B — CODEX_HOME isola conta completa (2026-12-06, quinta sessão)
+
+- **[FATO VALIDADO]** `CODEX_HOME` apontando para um diretório diferente (persistente, não sob `%TEMP%`) isola a conta Codex **completamente**, incluindo `auth.json` — não só `.config.toml`. Testado: `CODEX_HOME=<dir-novo> codex login status` → `Not logged in`, enquanto a conta real (sem override) continua `Logged in using ChatGPT`. `$HOME\.codex\auth.json` confirmado intocado (mtime igual antes/depois do teste).
+- **[FATO VALIDADO]** `CODEX_HOME` sob o diretório temporário do sistema (`%TEMP%`) gera aviso (`Refusing to create helper binaries under temporary dir`) — usar diretório persistente dedicado em uso real, nunca `%TEMP%`.
+- **[FATO VALIDADO]** `--profile` é um mecanismo diferente de `CODEX_HOME`: só troca `.config.toml` dentro de um `CODEX_HOME` já fixo (config variant), não isola conta/credencial.
 
 Convenção deste documento: cada item é marcado como **[FATO VALIDADO]** (confirmado nesta sessão, por verificação direta do ambiente) ou **[NÃO VALIDADO]** (informação repassada pelo usuário/checkpoint anterior, ainda não confirmada diretamente, ou pendente de ação).
 
