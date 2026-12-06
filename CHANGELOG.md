@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 
 ## [Não lançado]
 
+### Decidido
+- `memory/audit.log` não é versionado — decisão explícita (entrada própria no `.gitignore`, não mais efeito colateral do `*.log` genérico). Fonte de verdade da auditoria é `memory/entries/` versionado no Git; `audit.log` é atalho local/efêmero. Documentado em `memory/README.md`, `docs/ARCHITECTURE.md` e `docs/ROADMAP.md`.
+
 ### Adicionado
 - Validação real e completa do fluxo de memória compartilhada entre os três agentes (Etapa 3 do roadmap concluída): Claude (`claude-principal`), Codex CLI (`codex`) e Gemini via Antigravity (`gemini`, sessão interativa aprovada manualmente) gravaram e leram registros reais em `memory/entries/` com sucesso.
 - `~/.gemini/.env` (`GOOGLE_CLOUD_PROJECT`) e `~/.gemini/antigravity-cli/settings.json` (`trustedWorkspaces`) configurados fora do repositório, com autorização explícita, para viabilizar a validação do Gemini.

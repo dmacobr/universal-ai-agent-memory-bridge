@@ -51,7 +51,7 @@ Configuração do bridge (mapeamento de agentes, políticas de alternância, cam
 Automação de backup, rollback e possivelmente sincronização de contexto. Hoje existe, fora deste repositório, uma rotina de backup seletivo com manifesto SHA256 e `rollback.ps1` em `$HOME\.claude\ai-memory-bridge\backups` — ainda não integrada ao conteúdo deste diretório.
 
 ### 5. Auditoria
-Registro de qual agente/conta acessou ou alterou qual parte da memória compartilhada e quando. Requisito explícito do projeto; mecanismo concreto (arquivo de log, formato) a definir.
+Registro de qual agente/conta acessou ou alterou qual parte da memória compartilhada e quando. **Decisão tomada:** a fonte de verdade é `memory/entries/` versionado no Git (front-matter + histórico do Git), não um arquivo de log solto. `memory/audit.log` existe como auxiliar local/efêmero (não versionado, decisão explícita — ver [memory/README.md](../memory/README.md)). Granularidade e formato mais completos de auditoria (se necessários além disso) ficam para decisão futura, sem reabrir essa escolha de fonte de verdade.
 
 ### 6. Testes (`tests/`)
 Testes automatizados da camada de bridge. Nenhum teste existe ainda.

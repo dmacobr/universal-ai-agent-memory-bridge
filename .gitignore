@@ -24,6 +24,12 @@ memory/runtime/
 .obsidian/
 sessions/
 
+# Log de auditoria da memoria compartilhada: decisao explicita (nao e so
+# efeito colateral do *.log abaixo) -- auxiliar local/efemero, nao e a
+# fonte de verdade da auditoria. A fonte de verdade e memory/entries/
+# versionado + historico do Git (ver memory/README.md e docs/ARCHITECTURE.md).
+memory/audit.log
+
 # Backups e logs
 backups/
 logs/

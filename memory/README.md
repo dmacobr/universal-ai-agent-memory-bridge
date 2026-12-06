@@ -77,4 +77,10 @@ Markdown livre após o front-matter. Convenção recomendada (não obrigatória)
 
 ## Quem grava aqui
 
-Nesta etapa o formato está definido, mas a gravação ainda é manual (criar o arquivo seguindo este esquema). Scripts de leitura/escrita (`scripts/memory-write.ps1`, `scripts/memory-read.ps1`) e a convenção de uso por cada agente (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) são a próxima etapa do roadmap — ver Etapa 2 e Etapa 3 em [docs/ROADMAP.md](../docs/ROADMAP.md).
+Use `scripts/memory-write.ps1` para gravar e `scripts/memory-read.ps1` para consultar (ver exemplos em `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`). Validado em uso real pelos três agentes do projeto — ver [docs/ROADMAP.md](../docs/ROADMAP.md), Etapa 3.
+
+## Auditoria
+
+A **fonte de verdade** da auditoria é `memory/entries/` versionado no Git: cada registro já carrega `origin_agent`, `timestamp` e `topic` no front-matter, e o histórico do Git preserva quem criou/alterou o quê e quando — de forma mais confiável que um arquivo de log solto, que pode ser editado sem deixar rastro visível.
+
+`memory/audit.log` (gerado por `scripts/memory-write.ps1` a cada escrita) é **auxiliar local e efêmero, não versionado** (ver `.gitignore`) — decisão explícita, não acidente de regra genérica. Serve só de atalho local para ver escritas recentes sem precisar reparsear todos os arquivos de `memory/entries/`. Formato final de auditoria mais completo (se necessário) é decisão da Etapa 4 do roadmap, e não muda essa decisão sobre o log atual.
