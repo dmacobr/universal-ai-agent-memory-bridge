@@ -5,10 +5,12 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/). 
 ## [Não lançado]
 
 ### Adicionado
-- Validação real do fluxo de memória compartilhada: Claude (`claude-principal`) e Codex CLI (`codex`) gravaram e leram registros reais em `memory/entries/` com sucesso (Etapa 3 do roadmap, parcial).
+- Validação real e completa do fluxo de memória compartilhada entre os três agentes (Etapa 3 do roadmap concluída): Claude (`claude-principal`), Codex CLI (`codex`) e Gemini via Antigravity (`gemini`, sessão interativa aprovada manualmente) gravaram e leram registros reais em `memory/entries/` com sucesso.
+- `~/.gemini/.env` (`GOOGLE_CLOUD_PROJECT`) e `~/.gemini/antigravity-cli/settings.json` (`trustedWorkspaces`) configurados fora do repositório, com autorização explícita, para viabilizar a validação do Gemini.
 
-### Pendente / achados
-- Gemini CLI não foi validado: tentou iniciar novo login OAuth (Code Assist, exige `GOOGLE_CLOUD_PROJECT`) em vez de usar credenciais já salvas em `~/.gemini/oauth_creds.json`; interrompido sem seguir o fluxo de autenticação, por regra do projeto.
+### Achados / ressalvas
+- Binário `gemini` CLI puro continua bloqueado por bug externo do Google (`#3501`, licença), sem workaround — caminho viável foi o Antigravity, e só em sessão interativa (modo headless nega execução de comando por design).
+- A sessão Antigravity usada mostrou "Claude Opus 5.5" como modelo da orquestração — `origin_agent: gemini` identifica a ferramenta/slot do projeto, não necessariamente o modelo gerador do texto naquele turno.
 - `memory/audit.log` está sendo ignorado pela regra genérica `*.log` do `.gitignore` — decisão sobre versionar ou não fica para a Etapa 4 (auditoria).
 
 ### Adicionado (documentação de uso dos scripts)

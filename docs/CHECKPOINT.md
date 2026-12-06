@@ -1,6 +1,6 @@
 # Checkpoint — Estado atual do projeto
 
-Última atualização: 2026-12-06 (diagnóstico de ambiente, segunda sessão).
+Última atualização: 2026-12-06 (validação real do fluxo multiagente, terceira sessão).
 
 Convenção deste documento: cada item é marcado como **[FATO VALIDADO]** (confirmado nesta sessão, por verificação direta do ambiente) ou **[NÃO VALIDADO]** (informação repassada pelo usuário/checkpoint anterior, ainda não confirmada diretamente, ou pendente de ação).
 
@@ -84,6 +84,19 @@ Diagnóstico read-only. Nenhuma credencial foi lida/exibida, nenhuma autenticaç
 ### 6. Estratégia de compartilhamento de contexto entre os três agentes
 
 - Nenhuma estratégia implementada ainda. Proposta de abordagem incremental na seção "Nova proposta de implementação" do [ROADMAP.md](ROADMAP.md), priorizando arquivos texto versionáveis (sem banco de dados na primeira fase) para reduzir risco e dependências.
+
+## Validação real do fluxo multiagente (2026-12-06, terceira sessão)
+
+- **[FATO VALIDADO]** Claude (`claude-principal`) e Codex CLI (`codex`) gravam e leem registros reais em `memory/entries/` via `scripts/memory-write.ps1`/`memory-read.ps1`, sem obstáculo.
+- **[FATO VALIDADO]** Gemini, via **Antigravity** (ferramenta agêntica do Google que compartilha `~/.gemini/`, já autenticada nesta máquina desde antes desta sessão), também grava e é lida com sucesso — mas **só em sessão interativa** (`agy.exe -i`), com humano aprovando a execução do comando na tela. Em modo não-interativo/headless, o Antigravity nega automaticamente qualquer `RunCommand` por design de segurança (`"Print mode: soft-denying tool confirmation"`), independente de `trustedWorkspaces`.
+- **[FATO VALIDADO]** O binário `gemini` CLI puro (não o Antigravity) continua bloqueado por dois problemas externos encadeados: exigência de `GOOGLE_CLOUD_PROJECT` (contornada) seguida do erro `#3501` ("You do not have a valid license of this product") — bug conhecido, não resolvido pelo Google, afetando contas pessoais pagas roteadas incorretamente como enterprise. Sem workaround efetivo documentado pela comunidade até a data.
+- **[NÃO VALIDADO / ressalva]** A sessão Antigravity usada na validação mostrou "Claude Opus 5.5" na barra de status como modelo da orquestração — então o rótulo `origin_agent: gemini` identifica a ferramenta/slot do projeto, não necessariamente que o texto gerado veio de um modelo Gemini nativo naquele turno. Seleção de modelo dentro do Antigravity não foi investigada (fora do escopo deste repositório).
+
+### Alterações de configuração feitas fora do repositório (autorizadas explicitamente pelo usuário)
+
+- `~/.gemini/.env` criado com `GOOGLE_CLOUD_PROJECT="my-project-17019-logsala"` (projeto Google Cloud criado pelo usuário).
+- `~/.gemini/antigravity-cli/settings.json`: adicionado `C:\projetos\universal-ai-agent-memory-bridge` à lista `trustedWorkspaces`. O próprio Antigravity, depois da aprovação interativa do usuário, também adicionou uma entrada em `permissions.allow` para o comando exato aprovado (comportamento automático da ferramenta, não uma ação nossa).
+- Nenhuma credencial foi lida, copiada ou exibida nesse processo — só IDs de projeto e caminhos de workspace, que não são segredo.
 
 ## Pendências atualizadas após diagnóstico
 
